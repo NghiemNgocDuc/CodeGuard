@@ -1,0 +1,115 @@
+{
+  "name": "codeguard",
+  "displayName": "CodeGuard - Security Scanner",
+  "description": "Live regex security scanning with optional on-demand Groq LLM analysis.",
+  "version": "3.7.4",
+  "publisher": "codeguard-security",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeguard-sidebar",
+          "title": "CodeGuard",
+          "icon": "images/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "codeguard-sidebar": [
+        {
+          "type": "webview",
+          "id": "codeguard.panel",
+          "name": "Security Scanner"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codeguard.scanAI",
+        "title": "CodeGuard: Run AI Scan Now"
+      },
+      {
+        "command": "codeguard.clearAll",
+        "title": "CodeGuard: Clear All Issues"
+      },
+      {
+        "command": "codeguard.showReport",
+        "title": "CodeGuard: Show Security Report"
+      },
+      {
+        "command": "codeguard.enable",
+        "title": "CodeGuard: Enable Scanner"
+      },
+      {
+        "command": "codeguard.disable",
+        "title": "CodeGuard: Disable Scanner"
+      },
+      {
+        "command": "codeguard.resolveFinding",
+        "title": "CodeGuard: Resolve Finding"
+      },
+      {
+        "command": "codeguard.resolveLineFindings",
+        "title": "CodeGuard: Resolve Findings on Current Line"
+      },
+      {
+        "command": "codeguard.toggleLineSafety",
+        "title": "CodeGuard: Toggle Line Safe/Dangerous"
+      },
+      {
+        "command": "codeguard.analyzeMarkedLine",
+        "title": "CodeGuard: Analyze Marked Line with Groq"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeguard.scanAI",
+        "key": "ctrl+shift+a",
+        "mac": "cmd+shift+a",
+        "when": "editorFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm test",
+    "test": "node scripts/regex-smoke-test.js",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^2.24.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NghiemNgocDuc/CodeGuard.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "secrets",
+    "scanner",
+    "api key",
+    "credentials",
+    "groq",
+    "regex",
+    "sast"
+  ],
+  "galleryBanner": {
+    "color": "#0d0d0d",
+    "theme": "dark"
+  }
+}
